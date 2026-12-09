@@ -15,10 +15,15 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-cuda12 = ["jax[cuda12]"]
-cuda13 = ["jax[cuda13]"]
+cuda12 = ["jax[cuda12]; sys_platform == 'linux' and (platform_machine == 'x86_64' or platform_machine == 'aarch64')"]
+cuda13 = ["jax[cuda13]; sys_platform == 'linux' and (platform_machine == 'x86_64' or platform_machine == 'aarch64')"]
+
+[dependency-groups]
 dev = ["pytest"]
 
+[tool.uv]
+conflicts = [[{ extra = "cuda12" }, { extra = "cuda13" }]]
+
 [tool.setuptools.packages.find]
-where = ["src"]
+include = ["jax_drl_course", "jax_drl_course.*"]
 namespaces = false
