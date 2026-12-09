@@ -56,5 +56,8 @@ Build a **[fixed-speed 2D flight simulator](jax_drl_course/capstone_flight)**. M
 2. **Establish the feedforward baseline.** Train the MLP PPO policy from Lab 7 on full observations, then on the restricted observations. Use a reward that penalizes altitude error and control effort. Treat leaving the altitude envelope as termination and reaching the external time limit as truncation.
 3. **Train the GRU policy.** Reuse the rollout and sequence-update code from Lab 9. At a time-limit transition, evaluate the final observation with the continuing recurrent carry, then clear the carry for the reset episode.
 4. **Evaluate and profile.** Compare the policies on the same held-out initial conditions and gusts, across at least three training seeds and a matched environment-step budget. Report altitude RMSE, fraction of time within a target band, envelope exits, and GPU throughput. Compare the GRU directly with the restricted-observation MLP to see where memory helped.
+5. **Try Flax NNX.** Once the hand-written GRU policy works, build a second version of the policy with `nnx.Linear` and `nnx.GRUCell`. Reuse the simulator, rollout logic, and PPO loss, then compare learning curves and throughput using the same training configuration.
+
+Enable Flax NNX for the capstone with `uv sync --locked --extra capstone`. For GPU work, also pass `--extra cuda13` or `--extra cuda12`. Use the same extras with `uv run --locked`. [Flax NNX recurrent API](https://flax.readthedocs.io/en/latest/api_reference/flax.nnx/nn/recurrent.html)
 
 The final deliverable is a runnable JAX simulator and recurrent PPO trainer, a reproducible evaluation script, and a short report with learning curves, representative flight traces, and one measured performance improvement.
