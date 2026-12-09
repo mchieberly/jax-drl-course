@@ -1,0 +1,16 @@
+# Python environments, caches, and build artifacts
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.ipynb_checkpoints/
+
+# Training and profiling outputs at the repository root
+/runs/
+/checkpoints/
+/profiles/
